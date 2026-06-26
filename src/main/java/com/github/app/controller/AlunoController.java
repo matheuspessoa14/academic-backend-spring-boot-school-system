@@ -7,11 +7,11 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.*;
 
+import com.github.app.model.aluno.Aluno;
 import com.github.app.model.aluno.AlunoRepository;
 import com.github.app.model.aluno.DadosAtualizacaoAluno;
 import com.github.app.model.aluno.DadosCadastroAluno;
 import com.github.app.model.aluno.DadosListagemAluno;
-import com.github.app.model.aluno.Aluno;
 
 import jakarta.transaction.Transactional;
 
@@ -35,16 +35,19 @@ public class AlunoController {
 
     @GetMapping("/listar")
     public List<DadosListagemAluno> listar() {
-        return repository.findAll().stream().map(DadosListagemAluno::new).toList();
+        return repository.findAll()
+                .stream()
+                .map(DadosListagemAluno::new)
+                .toList();
     }
 
     @GetMapping
     public Page<DadosListagemAluno> listarPorPagina(Pageable paginacao) {
-        return repository.findAll(paginacao).map(DadosListagemAluno::new);
+        return repository.findAll(paginacao)
+                .map(DadosListagemAluno::new);
     }
 
-    // ERRO 5: deveria ser @PutMapping — @PostMapping fará este endpoint conflitar com o cadastrar()
-    @PostMapping
+    @PutMapping
     @Transactional
     public void atualizar(@RequestBody DadosAtualizacaoAluno dados) {
         var aluno = repository.getReferenceById(dados.id());
@@ -53,7 +56,7 @@ public class AlunoController {
 
     @DeleteMapping("/{id}")
     @Transactional
-    public void excluir(@PathVariable String id) {
+    public void excluir(@PathVariable Integer id) {
         repository.deleteById(id);
     }
 }

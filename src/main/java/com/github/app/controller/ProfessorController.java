@@ -22,8 +22,8 @@ public class ProfessorController {
     @Autowired
     private ProfessorRepository repository;
 
-    // ERRO 2: método de cadastro sem @Transactional — o dado não será persistido no banco
     @PostMapping
+    @Transactional
     public void cadastrar(@RequestBody DadosCadastroProfessor dados) {
         repository.save(new Professor(dados));
     }
@@ -35,12 +35,16 @@ public class ProfessorController {
 
     @GetMapping("/listar")
     public List<DadosListagemProfessor> listar() {
-        return repository.findAll().stream().map(DadosListagemProfessor::new).toList();
+        return repository.findAll()
+                .stream()
+                .map(DadosListagemProfessor::new)
+                .toList();
     }
 
     @GetMapping
     public Page<DadosListagemProfessor> listarPorPagina(Pageable paginacao) {
-        return repository.findAll(paginacao).map(DadosListagemProfessor::new);
+        return repository.findAll(paginacao)
+                .map(DadosListagemProfessor::new);
     }
 
     @PutMapping
